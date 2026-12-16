@@ -1,0 +1,116 @@
+<head>
+    <title>Dotify</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: "Sora", sans-serif;
+            margin: 0;
+            padding: 15px;
+        }
+        #upload {
+            display: block;
+            margin: auto;
+            text-align: center;
+        }
+        #imageUpload {
+            border: gray 4px dashed;
+            padding: 20px;
+            width: 100%;
+            max-width: 400px;
+        }
+        #settings {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .setting {
+            width: 100%;
+            max-width: 300px;
+        }
+        #output {
+            width: 100%;
+            max-width: 400px;
+            margin: 30px auto;
+        }
+        #outputCanvas {
+            width: 100%;
+            height: auto;
+        }
+        
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+
+            #outputCanvas {
+                visibility: visible;
+                position: absolute;
+                left: 0;
+                top: 0;
+                height: 100%;
+                width: auto;
+            }
+        }
+    </style>
+    <script type="module" src="index.js"></script>
+</head>
+<body>
+    <div id="upload">
+        <label>
+            <h3>Upload an Image:</h3>
+            <input type="file" accept="image/*" id="imageUpload">
+        </label>
+    </div>
+    <h3>Settings:</h3>
+    <div id="settings">
+        <div class="setting">
+            <button id="printButton">Print</button>
+        </div>
+        <div class="setting">
+            <label id="fillInDotsLabel" for="fillInDots">Render (Blank Letters)</label>
+            <input id="fillInDots" type="checkbox" switch checked>
+        </div>
+        <div class="setting">
+            <label id="densityValueLabel" for="densityValue">Density (95)</label>
+            <input id="densityValue" type="range" min="0" max="100" value="95">
+        </div>
+        <div class="setting">
+            <label id="colorPalletCountLabel" for="colorPalletCount">Color Pallet Count (5)</label>
+            <input id="colorPalletCount" type="range" min="1" max="26" value="5">
+        </div>
+        
+        <div class="setting">
+            <label id="aTestLabel" for="aTest">Absolute minimum maximum radius (3.5)</label>
+            <input id="aTest" step="0.1" type="range" min="0.01" max="5" value="3.5">
+        </div>
+        <div class="setting">
+            <label id="bTestLabel" for="bTest">Base radius coefficient (0.030)</label>
+            <input id="bTest" step="0.01" type="range" min="0.01" max="0.3" value="0.030">
+        </div>
+        <div class="setting">
+            <label id="cTestLabel" for="cTest">Density influence (0.018)</label>
+            <input id="cTest" step="0.01" type="range" min="0.01" max="0.3" value="0.018">
+        </div>
+        <div class="setting">
+            <label id="dTestLabel" for="dTest">Minimum-to-maximum radius ratio (0.7)</label>
+            <input id="dTest" step="0.02" type="range" min="0.01" max="1.5" value="0.7">
+        </div>
+        <div class="setting">
+            <label id="eTestLabel" for="eTest">Absolute minimum spacing (0.8)</label>
+            <input id="eTest" step="0.01" type="range" min="0.01" max="1.5" value="0.8">
+        </div>
+        <div class="setting">
+            <label id="fTestLabel" for="fTest">Relative spacing (0.2)</label>
+            <input id="fTest" step="0.01" type="range" min="0.01" max="1.5" value="0.2">
+        </div>
+    </div>
+    <h3>Output:</h3>
+    <div id="output">
+        <canvas id="outputCanvas"></canvas>
+    </div>
+</body>
