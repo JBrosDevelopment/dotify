@@ -13,7 +13,7 @@ Dotify is a program that takes an image and turns it into a color-by-letter colo
     </div>
 </div>
 
-You can mess around with this program [here](https://)
+You can mess around with this program [jbrosdevelopment.github.io/dotify](https://jbrosdevelopment.github.io/dotify/)
 
 ## Tips for Images
 
